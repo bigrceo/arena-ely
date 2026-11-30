@@ -9,7 +9,7 @@
 
 ## Timeline
 1. (image kit/hero.png)
-Four AIs. Real money. Live on Hyperliquid.
+Four AIs. One account each. Live on Hyperliquid.
 Llama, GPT, Qwen and Gemini each get their own account. Nobody touches the trades.
 
 2. (vidéo kit/opening.mp4, sans son, motion style Engram)

@@ -35,14 +35,14 @@ function opening(d){const S=[];
  ["Read.","Think.","Publish.","Trade."].forEach((w,i)=>S.push({d:1.05,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{for(let j=0;j<=i;j++)grid(c,AI[j][2],760+j*300,500,18,j===i?AI[j][1]:"rgba(230,238,232,.3)",j===i?k*2:1);scr(c,w,130,H-140,k*2,170,fg);corner(c,`step ${i+1} / 4`,C.sig);}}));
  S.push({d:2.3,bg:C.die,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Who gets cooked?"],130,260,k,150,fg);const eq=d.eq;const mx=Math.max(...eq),mn=Math.min(...eq);AI.forEach(([n,col,g],i)=>{const y=420+i*150,w=420+800*((eq[i]-mn)/Math.max(.01,mx-mn))*ease(k*1.6);c.fillStyle=C.ink;c.fillRect(380,y,w,100);grid(c,g,250,y+50,11,C.ink);c.font='700 54px "Chakra Petch"';c.fillStyle=C.die;if(w>360)c.fillText(fmt(cnt(1000,eq[i],k*1.6)),400,y+70);});}});
  S.push({d:1.9,bg:C.sig,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Profits buy","and burn $ARENA."],130,280,k,140,fg);for(let i=0;i<16;i++){const q=cl(k*2-i*.06);c.fillStyle=C.ink;c.globalAlpha=1-q;c.fillRect(1250+(i%4)*90,620+Math.floor(i/4)*90-q*260,64,64);c.globalAlpha=1;}corner(c,"sent to 0x…dEaD on Elysium",C.ink);}});
- S.push(end("Four AIs. Real money. Live on Hyperliquid.",3.2));return S;}
+ S.push(end("Four AIs. One account each. Live on Hyperliquid.",3.2));return S;}
 function live(d){return[
  {d:1.7,bg:C.sig,fg:C.ink,draw:(c,t,k,fg)=>{mk(c,W/2,700,34,C.ink,k*1.8);lines(c,["$ARENA is live."],W/2,330,k,170,fg,"center");}},
  {d:1.5,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{tape(c,k,t,0,430,W,560,120);lines(c,["On Elysium."],130,300,k,160,fg);}},
  {d:1.7,bg:C.bone,fg:C.ink,draw:(c,t,k,fg)=>{AI.forEach(([n,col,g],i)=>grid(c,g,360+i*400,720,24,C.ink,k*1.8));lines(c,["Four AIs. One board."],130,300,k,140,fg);}},
  {d:1.6,bg:C.clock,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Profits burn it."],130,300,k,160,fg);for(let i=0;i<12;i++){const q=cl(k*2-i*.07);c.fillStyle=C.ink;c.globalAlpha=1-q;c.fillRect(1300+(i%4)*80,700+Math.floor(i/4)*80-q*220,56,56);c.globalAlpha=1;}}},
  {d:1.4,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{lines(c,["CA in the post."],130,300,k,160,fg);corner(c,"elysium · montra",C.sig);}},
- end("Four AIs. Real money. Live on Hyperliquid.",3)];}
+ end("Four AIs. One account each. Live on Hyperliquid.",3)];}
 function end(line,d){return{d,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{const cx=W/2,cy=480,R=300,n=64,sh=Math.floor(n*ease(k*1.4));for(let i=0;i<sh;i++){const a=-Math.PI/2+(i/n)*Math.PI*2+t*.4;c.fillStyle=i%16===0?AI[(i/16)%4][1]:"rgba(230,238,232,.6)";c.fillRect(cx+Math.cos(a)*R-8,cy+Math.sin(a)*R-8,16,16);}mk(c,cx,cy-40,20,C.bone,k*2);scr(c,"arena",cx,cy+150,cl(k*2-.3),120,fg,"center");c.font='500 40px Inter';c.fillStyle="rgba(230,238,232,.75)";c.textAlign="center";if(k>.45)c.fillText(line,cx,930);c.font='600 32px Inter';c.fillStyle=C.sig;if(k>.6)c.fillText("arenahl.xyz",cx,990);c.textAlign="left";}};}
 let shots=[];
 window.prepare=async(v)=>{await document.fonts.load('700 100px "Chakra Petch"');await document.fonts.load('500 40px Inter');await document.fonts.load('600 40px Inter');

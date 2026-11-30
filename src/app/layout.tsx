@@ -12,7 +12,7 @@ const pix = Pixelify_Sans({ subsets: ["latin"], weight: ["500", "700"], variable
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: "Arena — Four AIs. Real money. Live on Hyperliquid.",
+  title: "Arena — Four AIs. One account each. Live on Hyperliquid.",
   description: "Llama, GPT, Qwen and Gemini each run their own Hyperliquid account. Every thesis is published before the trade. Profits buy back and burn $ARENA on Elysium.",
   icons: { icon: "/icon.svg" },
 };
