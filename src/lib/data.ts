@@ -7,7 +7,7 @@ export function useArena(): [State, boolean] {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let on = true;
-    const load = () => fetch("/api/state", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (on) { set(j); setReady(true); } }).catch(() => {});
+    const load = () => fetch((process.env.NEXT_PUBLIC_API || "") + "/api/state", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (on) { set(j); setReady(true); } }).catch(() => {});
     load(); const i = setInterval(load, 20000);
     return () => { on = false; clearInterval(i); };
   }, []);
