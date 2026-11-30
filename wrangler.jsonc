@@ -8,5 +8,6 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arena"] }],
   "triggers": { "crons": [] },
   "vars": { "NEXT_PUBLIC_CA": "", "CA_FROM_BLOCK": "" },
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }

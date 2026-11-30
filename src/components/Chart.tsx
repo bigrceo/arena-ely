@@ -13,7 +13,7 @@ export default function Chart({ state }: { state: State }) {
   const idle = (i: number) => Array.from({ length: 60 }, (_, k) => `${k ? "L" : "M"}${(k / 59) * W},${y(PAPER_START) + Math.sin(k / 4 + i * 1.7) * (3 + i)}`).join("");
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" preserveAspectRatio="none" aria-label="Account value over time">
-      <line x1="0" x2={W} y1={y(PAPER_START)} y2={y(PAPER_START)} stroke="#2e2b26" strokeDasharray="3 6" />
+      <line x1="0" x2={W} y1={y(PAPER_START)} y2={y(PAPER_START)} stroke="rgba(140,255,200,.18)" strokeDasharray="3 6" />
       {series.map(({ a, h }, i) => {
         const d = live && h.length > 1 ? h.map((p, k) => `${k ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("") : idle(i);
         const last = h[h.length - 1];

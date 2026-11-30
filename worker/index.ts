@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import { think, act, emptyState } from "../src/lib/engine";
 import type { State } from "../src/lib/config";
 
-type Env = { ARENA: DurableObjectNamespace<Arena>; ASSETS: Fetcher; TICK_SECRET?: string };
+type Env = { AI: any; ARENA: DurableObjectNamespace<Arena>; ASSETS: Fetcher; TICK_SECRET?: string };
 
 export class Arena extends DurableObject<Env> {
   async load(): Promise<State> { return (await this.ctx.storage.get<State>("state")) || emptyState(); }
@@ -16,6 +16,7 @@ export class Arena extends DurableObject<Env> {
     try { await this.tick(); } catch (e) { console.error("tick", e); }
   }
   async tick() {
+    (globalThis as any).__AI = this.env.AI;
     const s = await this.load();
     await think(s); await this.save(s);   // reasoning stored and public before any order
     await act(s); await this.save(s);

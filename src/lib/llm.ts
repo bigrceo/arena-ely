@@ -1,9 +1,11 @@
 import type { AgentDef, Decision } from "./config";
 
-export function keyFor(a: AgentDef): { kind: "anthropic" | "openai"; key: string; base: string; model: string } | null {
+type Route = { kind: "anthropic" | "openai" | "wai"; key: string; base: string; model: string; label: string };
+export function keyFor(a: AgentDef): Route | null {
   const d = a.direct;
-  if (d && process.env[d.keyEnv]) return { kind: d.kind, key: process.env[d.keyEnv]!, base: d.base || "", model: d.model };
-  if (process.env.OPENROUTER_API_KEY) return { kind: "openai", key: process.env.OPENROUTER_API_KEY, base: "https://openrouter.ai/api/v1", model: a.router };
+  if (d && process.env[d.keyEnv]) return { kind: d.kind, key: process.env[d.keyEnv]!, base: d.base || "", model: d.model, label: a.model };
+  if (process.env.OPENROUTER_API_KEY) return { kind: "openai", key: process.env.OPENROUTER_API_KEY, base: "https://openrouter.ai/api/v1", model: a.router, label: a.model };
+  if (a.free && (globalThis as any).__AI) return { kind: "wai", key: "", base: "", model: a.free.model, label: a.free.label };
   return null;
 }
 
@@ -25,6 +27,15 @@ export async function decide(a: AgentDef, context: string): Promise<{ thesis: st
     const j = await r.json();
     if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 200));
     text = j.content?.map((c: any) => c.text || "").join("") || "";
+  } else if (k.kind === "wai") {
+    let r: any, err: any;
+    for (const model of k.model.split(",")) {
+      try { r = await (globalThis as any).__AI.run(model, { messages: [{ role: "system", content: SYSTEM }, { role: "user", content: context }], max_tokens: 4000 }); break; } catch (e) { err = e; }
+    }
+    if (!r) throw err;
+    (globalThis as any).__last = r;
+    text = typeof r?.response === "string" ? r.response : r?.response ? JSON.stringify(r.response) : r?.choices?.[0]?.message?.content || JSON.stringify(r?.output ?? "");
+    if (r?.output && Array.isArray(r.output)) text = r.output.flatMap((o: any) => o.content || []).map((c: any) => c.text || "").join("") || text;
   } else {
     const r = await fetch(`${k.base}/chat/completions`, {
       method: "POST",
@@ -36,7 +47,7 @@ export async function decide(a: AgentDef, context: string): Promise<{ thesis: st
     text = j.choices?.[0]?.message?.content || "";
   }
   const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error("no json: " + text.slice(0, 120));
+  if (!m) throw new Error("no json: " + text.slice(0, 120) + " raw:" + JSON.stringify((globalThis as any).__last || "").slice(0, 200));
   const o = JSON.parse(m[0]);
   const decision: Decision = { action: ["open", "close", "hold"].includes(o.action) ? o.action : "hold" };
   if (o.coin) decision.coin = String(o.coin).toUpperCase();

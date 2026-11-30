@@ -22,6 +22,7 @@ async function refresh(state: State, mk: Record<string, Market>) {
     const s = state.agents[a.id];
     const addr = hlAddr(a.id);
     s.address = addr || undefined;
+    s.model = keyFor(a)?.label || a.model;
     if (!keyFor(a)) s.mode = "waiting";
     if (addr) {
       try {
@@ -55,6 +56,7 @@ export async function think(state: State) {
   const mk = await markets(UNIVERSE);
   await refresh(state, mk);
   for (const a of AGENTS) {
+    delete (state.agents[a.id] as any).error;
     if (state.agents[a.id].mode === "waiting") continue;
     try {
       const { thesis, decision } = await decide(a, contextFor(state, a.id, mk));
@@ -64,7 +66,7 @@ export async function think(state: State) {
       const item: FeedItem = { id, agent: a.id, t, thesis, decision, hash, status: "published", mode: state.agents[a.id].mode as "paper" | "live" };
       state.feed.unshift(item);
       if (decision.action !== "hold") state.pending.push(id); else item.status = "skipped";
-    } catch (e: any) { console.error(a.id, e.message); }
+    } catch (e: any) { (state.agents[a.id] as any).error = String(e.message).slice(0, 300); }
   }
   state.feed = state.feed.slice(0, 400);
   state.updatedAt = Date.now();
