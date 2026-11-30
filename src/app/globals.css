@@ -1,0 +1,12 @@
+@import "tailwindcss";
+:root { --bg: #0a0a09; --ink: #efeae0; --dim: #8d877c; --line: #24221e; --up: #7ee0a8; --down: #ff7a66; }
+html { background: var(--bg); color: var(--ink); }
+body { font-family: var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; }
+.serif { font-family: var(--font-serif), Georgia, serif; font-weight: 400; }
+.glow { background: radial-gradient(60% 50% at 70% 0%, rgba(224,122,85,.13), transparent 70%), radial-gradient(50% 40% at 10% 20%, rgba(110,155,255,.10), transparent 70%); }
+.grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); z-index: 50; }
+.rule { border-color: var(--line); }
+.up { color: var(--up); } .down { color: var(--down); } .dim { color: var(--dim); }
+@keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.2,.7,.1,1) forwards; }
+@keyframes blink { 50% { opacity: .25 } } .blink { animation: blink 1.6s infinite; }

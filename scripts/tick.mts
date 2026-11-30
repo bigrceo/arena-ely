@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { emptyState, think, act } from "../src/lib/engine";
+const path = process.env.STATE_PATH || ".data/state.json";
+const phase = process.argv[2] || "both";
+const state = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : emptyState();
+if (phase === "think" || phase === "both") await think(state);
+if (phase === "act" || phase === "both") await act(state);
+mkdirSync(dirname(path), { recursive: true });
+writeFileSync(path, JSON.stringify(state));
+console.log(phase, Object.entries(state.agents).map(([k, v]: any) => `${k}:${v.mode}:${v.equity.toFixed(2)}`).join(" "), "pending", state.pending.length);
