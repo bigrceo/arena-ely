@@ -4,3 +4,5 @@ node_modules
 .secrets
 .vercel
 .data
+out
+.wrangler

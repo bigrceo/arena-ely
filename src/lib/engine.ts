@@ -1,15 +1,11 @@
-import { createHash } from "node:crypto";
 import type { Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { AGENTS, PAPER_START, UNIVERSE, MAX_LEV, CHAIN, DEAD, type AgentId, type State, type AgentState, type FeedItem } from "./config";
+import { AGENTS, UNIVERSE, MAX_LEV, CHAIN, DEAD, type AgentId, type State, type AgentState, type FeedItem } from "./config";
 import { markets, account, marketOrder, setLeverage, type Market } from "./hl";
 import { decide, keyFor } from "./llm";
 
-export function emptyState(): State {
-  const agents = {} as Record<AgentId, AgentState>;
-  for (const a of AGENTS) agents[a.id] = { mode: "paper", cash: PAPER_START, positions: [], equity: PAPER_START, history: [[Date.now(), PAPER_START]], realized: 0, trades: 0, wins: 0 };
-  return { v: 1, updatedAt: Date.now(), agents, feed: [], pending: [], burns: [], burnScanBlock: 0, mids: {} };
-}
+export { emptyState } from "./empty";
+const sha256 = async (s: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 const hlKey = (id: AgentId) => (process.env[`HL_KEY_${id.toUpperCase()}`] || "") as Hex;
 const hlAddr = (id: AgentId) => process.env[`HL_ACCOUNT_${id.toUpperCase()}`] || (hlKey(id) ? privateKeyToAccount(hlKey(id)).address : "");
@@ -64,7 +60,7 @@ export async function think(state: State) {
       const { thesis, decision } = await decide(a, contextFor(state, a.id, mk));
       const t = Date.now();
       const id = `${a.id}-${t}`;
-      const hash = createHash("sha256").update(JSON.stringify({ id, agent: a.id, t, thesis, decision })).digest("hex");
+      const hash = await sha256(JSON.stringify({ id, agent: a.id, t, thesis, decision }));
       const item: FeedItem = { id, agent: a.id, t, thesis, decision, hash, status: "published", mode: state.agents[a.id].mode as "paper" | "live" };
       state.feed.unshift(item);
       if (decision.action !== "hold") state.pending.push(id); else item.status = "skipped";

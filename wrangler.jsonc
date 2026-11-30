@@ -1,0 +1,12 @@
+{
+  "name": "arena",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "out", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "ARENA", "class_name": "Arena" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arena"] }],
+  "triggers": { "crons": [] },
+  "vars": { "NEXT_PUBLIC_CA": "", "CA_FROM_BLOCK": "" },
+  "observability": { "enabled": true }
+}

@@ -1,7 +1,30 @@
 {
   "name": "arena-ely",
   "private": true,
-  "scripts": { "dev": "next dev -p 4140", "build": "next build", "start": "next start", "tick": "tsx scripts/tick.mts", "keys": "tsx scripts/keys.mts" },
-  "dependencies": { "next": "16.3.8", "react": "19.2.8", "react-dom": "19.2.8", "viem": "^2.38.0", "@msgpack/msgpack": "^3.1.2", "@vercel/blob": "^2.8.2" },
-  "devDependencies": { "@tailwindcss/postcss": "^4", "@types/node": "^22", "@types/react": "^19", "@types/react-dom": "^19", "tailwindcss": "^4", "typescript": "^5", "tsx": "^4.20.0" }
+  "scripts": {
+    "dev": "next dev -p 4140",
+    "build": "next build",
+    "start": "next start",
+    "tick": "tsx scripts/tick.mts", "deploy": "next build && wrangler deploy",
+    "keys": "tsx scripts/keys.mts"
+  },
+  "dependencies": {
+    "@msgpack/msgpack": "^3.1.2",
+    "@vercel/blob": "^2.8.2",
+    "next": "16.3.8",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "tsx": "^4.20.0",
+    "typescript": "^5",
+    "wrangler": "^4.169.1"
+  }
 }

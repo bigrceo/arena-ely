@@ -1,14 +1,14 @@
+"use client";
 import Link from "next/link";
 import { AGENTS, PAPER_START, SITE } from "@/lib/config";
-import { getState, usd, pct, px, ago, clock } from "@/lib/data";
+import { useArena, usd, pct, px, ago, clock } from "@/lib/data";
 import Chart from "@/components/Chart";
 
-export const revalidate = 30;
 
 const modeText = { live: "Live on Hyperliquid", paper: "Paper, real prices", waiting: "Waiting for its key" } as const;
 
-export default async function Home() {
-  const state = await getState();
+export default function Home() {
+  const [state] = useArena();
   const rows = AGENTS.map((a) => {
     const s = state.agents[a.id];
     const base = s.mode === "live" ? (s.history[0]?.[1] ?? s.equity) : PAPER_START;

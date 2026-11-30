@@ -1,10 +1,9 @@
+"use client";
 import { CHAIN, DEAD, SITE } from "@/lib/config";
-import { getState } from "@/lib/data";
-export const revalidate = 30;
-export const metadata = { title: "Burn — Arena" };
+import { useArena } from "@/lib/data";
 const fmt = (wei: string) => (Number(BigInt(wei) / 10n ** 12n) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 2 });
-export default async function Burn() {
-  const s = await getState();
+export default function Burn() {
+  const [s] = useArena();
   const total = s.burns.reduce((t, b) => t + BigInt(b.amount), 0n).toString();
   const AGENT_REALIZED = Object.values(s.agents).reduce((t, a) => t + (a.mode === "live" ? a.realized : 0), 0);
   return (
