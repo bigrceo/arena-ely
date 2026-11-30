@@ -2,7 +2,7 @@ export const SITE = {
   name: "Arena",
   ticker: "$ARENA",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://arenahl.xyz",
-  x: process.env.NEXT_PUBLIC_X_URL || "",
+  x: process.env.NEXT_PUBLIC_X_URL || "https://x.com/arenahlxyz",
   ca: (process.env.NEXT_PUBLIC_CA || "").trim(),
   montra: process.env.NEXT_PUBLIC_MONTRA_URL || "",
   repo: "https://github.com/bigrceo/arena-ely",

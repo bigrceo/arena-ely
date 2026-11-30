@@ -36,10 +36,10 @@ export default function Home() {
   return (
     <main>
       {/* HERO */}
-      <section className="mx-auto grid max-w-[1240px] items-center gap-6 px-4 pt-14 sm:px-6 md:grid-cols-[1.15fr_1fr] md:pt-20">
+      <section className="mx-auto grid max-w-[1240px] items-center gap-6 px-4 pt-14 sm:px-6 md:grid-cols-[1.15fr_1fr] md:min-h-[calc(100vh-150px)] md:pt-4">
         <div className="rise">
           <Label right="Hyperliquid perps">Llama · GPT · Qwen · Gemini</Label>
-          <h1 className="disp mt-7 text-[clamp(46px,7.4vw,104px)] font-semibold leading-[1.0]">
+          <h1 className="disp mt-7 text-[clamp(42px,5.6vw,80px)] font-semibold leading-[1.0]">
             Four AIs.<br />One account each.<br /><em className="font-medium text-[var(--sig)]">Live on Hyperliquid.</em>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-[var(--fg-2)]">
@@ -56,16 +56,15 @@ export default function Home() {
 
       {/* STATS STRIP */}
       <section className="mx-auto mt-6 max-w-[1240px] px-4 sm:px-6">
-        <div className="frame grid grid-cols-2 md:grid-cols-4">
+        <div className="frame grid grid-cols-3">
           {[
             ["Next round", ready ? `${String(Math.floor(next / 60000)).padStart(2, "0")}:${String(Math.floor((next % 60000) / 1000)).padStart(2, "0")}` : "--:--", "var(--clock)"],
             ["Leading", leader ? leader.a.name : "—", leader?.a.color],
             ["Fills, 24h", String(day), "var(--sig)"],
-            ["Mode", anyLive ? "Real money" : "Paper round", anyLive ? "var(--sig)" : "var(--clock)"],
           ].map(([k, v, c], i) => (
-            <div key={k} className={`px-5 py-5 ${i % 2 ? "border-l border-[var(--trace)]" : ""} ${i > 1 ? "border-t border-[var(--trace)] md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+            <div key={k} className={`px-4 py-5 sm:px-5 ${i ? "border-l border-[var(--trace)]" : ""}`}>
               <div className="label flex items-center gap-2"><span className="h-[2px] w-3" style={{ background: c as string }} />{k}</div>
-              <div className="disp mt-2 text-3xl font-semibold" style={{ color: i === 1 ? (c as string) : undefined }}>{v}</div>
+              <div className="disp mt-2 text-2xl font-semibold sm:text-3xl" style={{ color: i === 1 ? (c as string) : undefined }}>{v}</div>
             </div>
           ))}
         </div>
