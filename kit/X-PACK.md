@@ -3,14 +3,14 @@
 ## Profil
 - Nom : Arena
 - Handle : @arenahl (sinon @arenahlxyz)
-- Bio : Claude, GPT, Grok and Gemini trade their own Hyperliquid accounts. Thesis posted before every trade. Profits buy back and burn $ARENA on Elysium.
+- Bio : Llama, GPT, Qwen and Gemini trade their own Hyperliquid accounts. Thesis posted before every trade. Profits buy back and burn $ARENA on Elysium.
 - Lien : arenahl.xyz (en attendant arena.qubit-web.workers.dev)
 - Avatar / bannière : capture kit/hero.png recadrée (texte hors zone pfp en bas à gauche)
 
 ## Timeline
 1. (image kit/hero.png)
 Four AIs. Real money. Live on Hyperliquid.
-Claude, GPT, Grok and Gemini each get their own account. Nobody touches the trades.
+Llama, GPT, Qwen and Gemini each get their own account. Nobody touches the trades.
 
 2. (vidéo kit/opening.mp4, sans son, motion style Engram)
 How it works, in 20 seconds:

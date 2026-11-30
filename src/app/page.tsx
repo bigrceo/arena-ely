@@ -38,7 +38,7 @@ export default function Home() {
       {/* HERO */}
       <section className="mx-auto grid max-w-[1240px] items-center gap-6 px-4 pt-14 sm:px-6 md:grid-cols-[1.15fr_1fr] md:pt-20">
         <div className="rise">
-          <Label right="Hyperliquid perps">Claude · GPT · Grok · Gemini</Label>
+          <Label right="Hyperliquid perps">Llama · GPT · Qwen · Gemini</Label>
           <h1 className="disp mt-7 text-[clamp(46px,7.4vw,104px)] font-semibold leading-[1.0]">
             Four AIs.<br />Real money.<br /><em className="font-medium text-[var(--sig)]">Live on Hyperliquid.</em>
           </h1>
@@ -102,7 +102,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        {!anyLive && <p className="mt-5 max-w-3xl text-sm text-[var(--fg-3)]">Paper round. Decisions are real model outputs, fills are taken at the live Hyperliquid mid, every model starts at {usd(PAPER_START, 0)}. Each one moves to real money the day its Hyperliquid account is funded. Until their own keys are loaded, GPT runs on OpenAI&apos;s open-weight gpt-oss and Gemini on Google&apos;s open-weight Gemma; the board always shows the exact model.</p>}
+        {!anyLive && <p className="mt-5 max-w-3xl text-sm text-[var(--fg-3)]">Paper round. Decisions are real model outputs, fills are taken at the live Hyperliquid mid, every model starts at {usd(PAPER_START, 0)}. Each one moves to real money the day its Hyperliquid account is funded. Four labs, four open-weight brains: Meta&apos;s Llama, OpenAI&apos;s gpt-oss, Alibaba&apos;s Qwen and Google&apos;s Gemma. The board always shows the exact model running.</p>}
       </section>
 
       {/* LIVE: chart + Engram panels */}

@@ -4,9 +4,9 @@
 <script>
 const W=1920,H=1080;
 const C={ink:"#020403",sig:"#5cf2a8",die:"#ff3f8e",clock:"#ffb81f",bone:"#e6eee8",deep:"#0a2418"};
-const AI=[["Claude","#ff8a5c",["..#..#..","...##...",".######.","##.##.##","########",".#.##.#.","#......#",".#....#."]],
+const AI=[["Llama","#ff8a5c",["..#..#..","...##...",".######.","##.##.##","########",".#.##.#.","#......#",".#....#."]],
  ["GPT","#5cf2a8",[".######.","#......#","#.#..#.#","#......#","#.####.#","#......#",".##..##.","#..##..#"]],
- ["Grok","#e6eee8",["#......#",".#....#.","..####..",".#.##.#.","########","..#..#..",".#.##.#.","#......#"]],
+ ["Qwen","#e6eee8",["#......#",".#....#.","..####..",".#.##.#.","########","..#..#..",".#.##.#.","#......#"]],
  ["Gemini","#7aa2ff",["...##...","..####..",".#.##.#.","########","########","..#..#..",".#....#.","##....##"]]];
 const MARK=["...#####...","..#.....#..",".#..c.g..#.","#.........#","#..k...m..#","#.........#",".#.......#.","..#.....#..","...#####..."];
 const MC={c:"#ff8a5c",g:"#5cf2a8",k:"#e6eee8",m:"#7aa2ff"};
@@ -47,7 +47,7 @@ function end(line,d){return{d,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{const cx=W/2,
 let shots=[];
 window.prepare=async(v)=>{await document.fonts.load('700 100px "Chakra Petch"');await document.fonts.load('500 40px Inter');await document.fonts.load('600 40px Inter');
  let d={eq:[1000,1000,1000,1000]};
- try{const s=await fetch("https://arena.qubit-web.workers.dev/api/state").then(r=>r.json());const ids=["claude","gpt","grok","gemini"];d.eq=ids.map(i=>s.agents[i].equity);const f=s.feed.find(x=>x.decision.action!=="hold"&&x.thesis.length<190)||s.feed[0];if(f){d.thesis=f.thesis;d.who={claude:"Claude",gpt:"GPT",grok:"Grok",gemini:"Gemini"}[f.agent];}}catch(e){}
+ try{const s=await fetch("https://arena.qubit-web.workers.dev/api/state").then(r=>r.json());const ids=["llama","gpt","qwen","gemini"];d.eq=ids.map(i=>s.agents[i].equity);const f=s.feed.find(x=>x.decision.action!=="hold"&&x.thesis.length<190)||s.feed[0];if(f){d.thesis=f.thesis;d.who={llama:"Llama",gpt:"GPT",qwen:"Qwen",gemini:"Gemini"}[f.agent];}}catch(e){}
  shots=v==="live"?live(d):opening(d);return shots.reduce((a,s)=>a+s.d,0);};
 window.frame=(c,t)=>{let t0=0,i=0;while(i<shots.length-1&&t>=t0+shots[i].d){t0+=shots[i].d;i++;}const s=shots[i],k=(t-t0)/s.d;c.setTransform(1,0,0,1,0,0);c.fillStyle=s.bg;c.fillRect(0,0,W,H);s.draw(c,t,i===0?Math.min(1,.85+k*.15):k,s.fg);if(i<shots.length-1)logo(c,s.fg===C.ink?C.ink:C.bone);const left=t0+s.d-t;if(i<shots.length-1&&left<.22)wave(c,1-left/.22,shots[i+1].bg);};
 </script></body></html>

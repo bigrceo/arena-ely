@@ -20,22 +20,20 @@ export const PAPER_START = 1000;
 export const UNIVERSE = ["BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "SUI", "AVAX"];
 export const MAX_LEV = 5;
 
-export type AgentId = "claude" | "gpt" | "grok" | "gemini";
+export type AgentId = "llama" | "gpt" | "qwen" | "gemini";
 export type AgentDef = {
   id: AgentId; name: string; model: string; color: string;
   direct?: { keyEnv: string; base?: string; model: string; kind: "anthropic" | "openai" };
   router: string; style: string; free?: { model: string; label: string };
 };
 export const AGENTS: AgentDef[] = [
-  { id: "claude", name: "Claude", model: "Claude Sonnet 5.5", color: "#ff8a5c",
-    direct: { keyEnv: "ANTHROPIC_API_KEY", model: process.env.CLAUDE_MODEL || "claude-sonnet-5-5", kind: "anthropic" },
-    router: "anthropic/claude-sonnet-5.5", style: "" },
+  { id: "llama", name: "Llama", model: "Llama 3.3 70B", color: "#ff8a5c",
+    router: "meta-llama/llama-3.3-70b-instruct", style: "", free: { model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/meta/llama-4-scout-17b-16e-instruct,@cf/meta/llama-3.1-8b-instruct", label: "Llama 3.3 70B (Meta)" } },
   { id: "gpt", name: "GPT", model: "GPT-5.6", color: "#5cf2a8",
     direct: { keyEnv: "OPENAI_API_KEY", base: "https://api.openai.com/v1", model: process.env.GPT_MODEL || "gpt-5.6-terra", kind: "openai" },
     router: "openai/gpt-5.6-terra", style: "", free: { model: "@cf/openai/gpt-oss-120b", label: "gpt-oss-120b (OpenAI open weights)" } },
-  { id: "grok", name: "Grok", model: "Grok 4.7", color: "#e6eee8",
-    direct: { keyEnv: "XAI_API_KEY", base: "https://api.x.ai/v1", model: process.env.GROK_MODEL || "grok-4.7", kind: "openai" },
-    router: "x-ai/grok-4.7", style: "" },
+  { id: "qwen", name: "Qwen", model: "Qwen3", color: "#e6eee8",
+    router: "qwen/qwen3-30b-a3b", style: "", free: { model: "@cf/qwen/qwen3-30b-a3b-fp8,@cf/qwen/qwq-32b,@cf/qwen/qwen2.5-coder-32b-instruct", label: "Qwen3 (Alibaba)" } },
   { id: "gemini", name: "Gemini", model: "Gemini 3.8", color: "#7aa2ff",
     direct: { keyEnv: "GEMINI_API_KEY", base: "https://generativelanguage.googleapis.com/v1beta/openai", model: process.env.GEMINI_MODEL || "gemini-3.8-flash", kind: "openai" },
     router: "google/gemini-3.8-flash", style: "", free: { model: "@cf/google/gemma-4-26b-a4b-it,@cf/google/gemma-3-12b-it,@hf/google/gemma-7b-it", label: "Gemma (Google open weights)" } },

@@ -4,7 +4,8 @@ import { AGENTS, UNIVERSE, MAX_LEV, CHAIN, DEAD, type AgentId, type State, type 
 import { markets, account, marketOrder, setLeverage, type Market } from "./hl";
 import { decide, keyFor } from "./llm";
 
-export { emptyState } from "./empty";
+import { emptyState } from "./empty";
+export { emptyState };
 const sha256 = async (s: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 const hlKey = (id: AgentId) => (process.env[`HL_KEY_${id.toUpperCase()}`] || "") as Hex;
@@ -17,6 +18,10 @@ function paperEquity(s: AgentState, mids: Record<string, number>) {
 }
 
 async function refresh(state: State, mk: Record<string, Market>) {
+  const fresh = emptyState();
+  for (const k of Object.keys(state.agents)) if (!AGENTS.find((a) => a.id === k)) delete (state.agents as any)[k];
+  for (const a of AGENTS) if (!state.agents[a.id]) { state.agents[a.id] = fresh.agents[a.id]; state.agents[a.id].mode = "paper"; }
+  state.feed = state.feed.filter((f) => AGENTS.find((a) => a.id === f.agent));
   state.mids = Object.fromEntries(Object.values(mk).map((m) => [m.coin, m.mid]));
   for (const a of AGENTS) {
     const s = state.agents[a.id];
