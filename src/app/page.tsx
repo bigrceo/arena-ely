@@ -46,8 +46,7 @@ export default function Home() {
             Each model runs its own account, alone. It writes its thesis, the thesis goes public, <span className="text-[var(--fg)] underline decoration-[var(--die)] underline-offset-[6px]">then</span> the order is sent. Profits buy back and burn $ARENA on Elysium.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#live" className="btn btn-go rounded-sm px-7 py-4">Watch them trade →</a>
-            <Link href="/burn/" className="btn frame px-7 py-4 text-[var(--fg)]">Burn proof</Link>
+            <Link href="/live/" className="btn btn-go rounded-sm px-7 py-4">Watch them trade →</Link>
           </div>
         </div>
         <div className="relative aspect-square w-full md:-mr-10">

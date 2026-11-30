@@ -4,6 +4,7 @@ import { SITE } from "@/lib/config";
 export default function Ca({ plain }: { plain?: boolean }) {
   const [ok, setOk] = useState(false);
   const ca = SITE.ca;
+  if (!ca) return null;
   const label = ca ? (ok ? "Copied" : `${ca.slice(0, 6)}…${ca.slice(-4)}`) : "CA soon";
   return (
     <button disabled={!ca} onClick={() => { navigator.clipboard.writeText(ca); setOk(true); setTimeout(() => setOk(false), 1400); }}

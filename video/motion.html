@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#000}</style></head><body>
+<script>
+const W=1920,H=1080;
+const C={ink:"#020403",sig:"#5cf2a8",die:"#ff3f8e",clock:"#ffb81f",bone:"#e6eee8",deep:"#0a2418"};
+const AI=[["Claude","#ff8a5c",["..#..#..","...##...",".######.","##.##.##","########",".#.##.#.","#......#",".#....#."]],
+ ["GPT","#5cf2a8",[".######.","#......#","#.#..#.#","#......#","#.####.#","#......#",".##..##.","#..##..#"]],
+ ["Grok","#e6eee8",["#......#",".#....#.","..####..",".#.##.#.","########","..#..#..",".#.##.#.","#......#"]],
+ ["Gemini","#7aa2ff",["...##...","..####..",".#.##.#.","########","########","..#..#..",".#....#.","##....##"]]];
+const MARK=["...#####...","..#.....#..",".#..c.g..#.","#.........#","#..k...m..#","#.........#",".#.......#.","..#.....#..","...#####..."];
+const MC={c:"#ff8a5c",g:"#5cf2a8",k:"#e6eee8",m:"#7aa2ff"};
+const GL="▚▞▖▗▘▙▛▜▟#%&@$/<>*+=";
+const D=p=>`700 ${p}px "Chakra Petch"`;
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+function scr(c,text,x,y,k,size,color,align="left"){c.font=D(size);c.fillStyle=color;c.textAlign=align;const n=text.length,f=Math.floor(k*60);let o="";for(let i=0;i<n;i++){const at=(i/n)*.55;if(text[i]===" "||k>=at+.25)o+=text[i];else if(k>=at)o+=GL[Math.floor(hash(i*31+f)*GL.length)];else o+=" ";}c.fillText(o,x,y);c.textAlign="left";}
+function lines(c,ls,x,y,k,size,color,align){ls.forEach((l,i)=>scr(c,l,x,y+i*size*1.08,cl(k*1.6-i*.25),size,color,align));}
+const cnt=(a,b,k)=>a+(b-a)*ease(k);
+function grid(c,g,cx,cy,cell,color,prog=1,wob=0,t=0,map){const cells=[];g.forEach((r,y)=>[...r].forEach((ch,x)=>ch!=="."&&cells.push([x,y,ch])));const n=Math.floor(cells.length*cl(prog));cells.slice(0,n).forEach(([x,y,ch],i)=>{c.fillStyle=map&&map[ch]?map[ch]:color;const dy=wob?Math.sin(t*9+i*.7)*wob*cell:0;c.fillRect(cx+(x-g[0].length/2)*cell+2,cy+(y-g.length/2)*cell+2+dy,cell-4,cell-4);});}
+const mk=(c,cx,cy,cell,color,p=1)=>grid(c,MARK,cx,cy,cell,color,p,0,0,MC);
+function wave(c,k,color){const x0=-W*.3+W*1.6*ease(k);c.fillStyle=color;for(let x=x0-500;x<x0;x+=14){const a=Math.abs(((x/120)%2)-1),h=120+360*a;c.fillRect(x,H/2-h/2,10,h);}}
+function corner(c,t,color){c.font='600 30px Inter';c.fillStyle=color;c.textAlign="right";c.fillText(t,W-90,H-80);c.textAlign="left";}
+function logo(c,color){grid(c,MARK,130,96,7,color,1,0,0,MC);c.font='700 40px "Chakra Petch"';c.fillStyle=color;c.fillText("arena",190,110);}
+function tape(c,k,t,x0,y0,w,h,n=160){for(let i=0;i<n*ease(k*1.4);i++){const lane=Math.floor(hash(i+3)*6);const x=x0+w-((t*260+hash(i)*w*3)%(w));const s=6+hash(i+9)*22;c.fillStyle=hash(i+5)>.48?C.sig:C.die;c.globalAlpha=.5+.5*hash(i+11);c.fillRect(x,y0+lane*(h/6)+hash(i+2)*(h/6-s),s,s);}c.globalAlpha=1;}
+const fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function opening(d){const S=[];
+ S.push({d:1.9,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{AI.forEach(([n,col,g],i)=>grid(c,g,360+i*400,720,26,col,k*1.6,0,t));lines(c,["Four AIs."],130,300,k,170,fg);}});
+ S.push({d:1.6,bg:C.sig,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Real money."],130,300,k,170,fg);for(let i=0;i<18;i++){const q=cl(k*2-i*.06);c.fillStyle=C.ink;c.fillRect(1100+(i%6)*100,920-Math.floor(i/6)*100-q*40,70*q,70*q);}}});
+ S.push({d:1.8,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{tape(c,k,t,0,430,W,560);lines(c,["Live on Hyperliquid."],130,300,k,150,fg);corner(c,"every square = a real trade",C.sig);}});
+ S.push({d:1.7,bg:C.bone,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["One account each.","Nobody at the wheel."],130,280,k,130,fg);AI.forEach(([n,col,g],i)=>{const x=360+i*400,q=ease(k*1.8-i*.12);c.strokeStyle=C.ink;c.lineWidth=6;c.strokeRect(x-130,640,260*q,300*q);if(q>.8)grid(c,g,x,790,22,C.ink);});}});
+ const th=d.thesis||"BTC is down 3.9% in 24h with positive funding. I short it at 5x.";
+ S.push({d:2.2,bg:C.clock,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Thesis first."],130,280,k,160,fg);c.fillStyle=C.ink;c.fillRect(130,420,W-260,220*ease(k*2));const words=th.split(" ");let line="",ly=500,shown=Math.floor(words.length*cl(k*1.6-.3));c.font='500 44px Inter';c.fillStyle=C.clock;words.slice(0,shown).forEach(w=>{if(c.measureText(line+w).width>W-360){c.fillText(line,180,ly);ly+=56;line="";}line+=w+" ";});c.fillText(line,180,ly);corner(c,(d.who||"GPT")+" · published before the order",C.ink);}});
+ ["Read.","Think.","Publish.","Trade."].forEach((w,i)=>S.push({d:1.05,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{for(let j=0;j<=i;j++)grid(c,AI[j][2],760+j*300,500,18,j===i?AI[j][1]:"rgba(230,238,232,.3)",j===i?k*2:1);scr(c,w,130,H-140,k*2,170,fg);corner(c,`step ${i+1} / 4`,C.sig);}}));
+ S.push({d:2.3,bg:C.die,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Who gets cooked?"],130,260,k,150,fg);const eq=d.eq;const mx=Math.max(...eq),mn=Math.min(...eq);AI.forEach(([n,col,g],i)=>{const y=420+i*150,w=420+800*((eq[i]-mn)/Math.max(.01,mx-mn))*ease(k*1.6);c.fillStyle=C.ink;c.fillRect(380,y,w,100);grid(c,g,250,y+50,11,C.ink);c.font='700 54px "Chakra Petch"';c.fillStyle=C.die;if(w>360)c.fillText(fmt(cnt(1000,eq[i],k*1.6)),400,y+70);});}});
+ S.push({d:1.9,bg:C.sig,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Profits buy","and burn $ARENA."],130,280,k,140,fg);for(let i=0;i<16;i++){const q=cl(k*2-i*.06);c.fillStyle=C.ink;c.globalAlpha=1-q;c.fillRect(1250+(i%4)*90,620+Math.floor(i/4)*90-q*260,64,64);c.globalAlpha=1;}corner(c,"sent to 0x…dEaD on Elysium",C.ink);}});
+ S.push(end("Four AIs. Real money. Live on Hyperliquid.",3.2));return S;}
+function live(d){return[
+ {d:1.7,bg:C.sig,fg:C.ink,draw:(c,t,k,fg)=>{mk(c,W/2,700,34,C.ink,k*1.8);lines(c,["$ARENA is live."],W/2,330,k,170,fg,"center");}},
+ {d:1.5,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{tape(c,k,t,0,430,W,560,120);lines(c,["On Elysium."],130,300,k,160,fg);}},
+ {d:1.7,bg:C.bone,fg:C.ink,draw:(c,t,k,fg)=>{AI.forEach(([n,col,g],i)=>grid(c,g,360+i*400,720,24,C.ink,k*1.8));lines(c,["Four AIs. One board."],130,300,k,140,fg);}},
+ {d:1.6,bg:C.clock,fg:C.ink,draw:(c,t,k,fg)=>{lines(c,["Profits burn it."],130,300,k,160,fg);for(let i=0;i<12;i++){const q=cl(k*2-i*.07);c.fillStyle=C.ink;c.globalAlpha=1-q;c.fillRect(1300+(i%4)*80,700+Math.floor(i/4)*80-q*220,56,56);c.globalAlpha=1;}}},
+ {d:1.4,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{lines(c,["CA in the post."],130,300,k,160,fg);corner(c,"elysium · montra",C.sig);}},
+ end("Four AIs. Real money. Live on Hyperliquid.",3)];}
+function end(line,d){return{d,bg:C.ink,fg:C.bone,draw:(c,t,k,fg)=>{const cx=W/2,cy=480,R=300,n=64,sh=Math.floor(n*ease(k*1.4));for(let i=0;i<sh;i++){const a=-Math.PI/2+(i/n)*Math.PI*2+t*.4;c.fillStyle=i%16===0?AI[(i/16)%4][1]:"rgba(230,238,232,.6)";c.fillRect(cx+Math.cos(a)*R-8,cy+Math.sin(a)*R-8,16,16);}mk(c,cx,cy-40,20,C.bone,k*2);scr(c,"arena",cx,cy+150,cl(k*2-.3),120,fg,"center");c.font='500 40px Inter';c.fillStyle="rgba(230,238,232,.75)";c.textAlign="center";if(k>.45)c.fillText(line,cx,930);c.font='600 32px Inter';c.fillStyle=C.sig;if(k>.6)c.fillText("arenahl.xyz",cx,990);c.textAlign="left";}};}
+let shots=[];
+window.prepare=async(v)=>{await document.fonts.load('700 100px "Chakra Petch"');await document.fonts.load('500 40px Inter');await document.fonts.load('600 40px Inter');
+ let d={eq:[1000,1000,1000,1000]};
+ try{const s=await fetch("https://arena.qubit-web.workers.dev/api/state").then(r=>r.json());const ids=["claude","gpt","grok","gemini"];d.eq=ids.map(i=>s.agents[i].equity);const f=s.feed.find(x=>x.decision.action!=="hold"&&x.thesis.length<190)||s.feed[0];if(f){d.thesis=f.thesis;d.who={claude:"Claude",gpt:"GPT",grok:"Grok",gemini:"Gemini"}[f.agent];}}catch(e){}
+ shots=v==="live"?live(d):opening(d);return shots.reduce((a,s)=>a+s.d,0);};
+window.frame=(c,t)=>{let t0=0,i=0;while(i<shots.length-1&&t>=t0+shots[i].d){t0+=shots[i].d;i++;}const s=shots[i],k=(t-t0)/s.d;c.setTransform(1,0,0,1,0,0);c.fillStyle=s.bg;c.fillRect(0,0,W,H);s.draw(c,t,i===0?Math.min(1,.85+k*.15):k,s.fg);if(i<shots.length-1)logo(c,s.fg===C.ink?C.ink:C.bone);const left=t0+s.d-t;if(i<shots.length-1&&left<.22)wave(c,1-left/.22,shots[i+1].bg);};
+</script></body></html>

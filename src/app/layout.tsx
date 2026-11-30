@@ -28,13 +28,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="pix text-xl tracking-wide">arena</span>
             </Link>
             <nav className="hidden items-center gap-1 rounded-xl border border-white/5 bg-white/[.02] px-1 py-1 md:flex">
-              {[["/#board", "Leaderboard"], ["/#live", "Live"], ["/#reasoning", "Reasoning"], ["/burn/", "Burn"]].map(([h, l]) => (
+              {[["/live/", "Live"], ["/#board", "Leaderboard"], ["/#reasoning", "Reasoning"], ["/burn/", "Burn"]].map(([h, l]) => (
                 <Link key={h} href={h} className="btn rounded-lg px-3 py-1.5 text-[11px] text-[var(--fg-2)] hover:bg-white/5 hover:text-[var(--fg)]">{l}</Link>
               ))}
             </nav>
             <div className="flex items-center gap-2">
               {SITE.x && <a href={SITE.x} aria-label="X" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-sm">𝕏</a>}
-              {SITE.montra ? <a href={SITE.montra} className="btn btn-go rounded-xl px-4 py-3">Buy $ARENA</a> : <Ca />}
+              {SITE.montra ? <a href={SITE.montra} className="btn btn-go rounded-xl px-4 py-3">Buy $ARENA</a> : SITE.ca ? <Ca /> : null}
             </div>
           </div>
         </header>
