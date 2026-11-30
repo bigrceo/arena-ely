@@ -7,7 +7,7 @@
   "durable_objects": { "bindings": [{ "name": "ARENA", "class_name": "Arena" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arena"] }],
   "triggers": { "crons": [] },
-  "vars": { "NEXT_PUBLIC_CA": "", "CA_FROM_BLOCK": "" },
+  "vars": { "NEXT_PUBLIC_CA": "0xdd8a25487dd02bb77c7a026cde917f7fa2a6392a", "CA_FROM_BLOCK": "13981788" },
   "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }
